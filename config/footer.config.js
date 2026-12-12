@@ -10,7 +10,7 @@
 FP.config.footer={
   enabled:true,
   links:[
-    {id:'telegram', url:''},
+    {id:'telegram', https://t.me/Foxpipo:''},
     {id:'instagram',url:''},
     {id:'x',        url:''},
     {id:'discord',  url:''}
