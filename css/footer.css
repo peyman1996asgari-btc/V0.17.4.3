@@ -1,0 +1,12 @@
+/* FOXPIPO v0.17.4.3 — compact centred footer: no card, no frame, no background (js/ui/footer.js). Colours only from css/theme.css */
+.ft{margin:18px 0 6px;padding:0;text-align:center;color:var(--mu)}
+.ft-in{max-width:520px;margin:0 auto;padding:10px 12px 6px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.ft-q{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.ft-q button{background:none;border:0;padding:6px 8px;color:var(--tx);font:inherit;font-size:13px;font-weight:600;cursor:pointer;border-radius:8px}
+.ft-q button:hover,.ft-q button:focus-visible{color:var(--gold);outline:none}
+.ft-q span{opacity:.45}
+.ft-ic{display:flex;justify-content:center;gap:6px;margin:2px 0 4px;flex-wrap:wrap}
+.ft-ic a{display:inline-grid;place-items:center;width:34px;height:34px;color:var(--mu);border-radius:50%;transition:color .2s,transform .15s}
+.ft-ic a:hover,.ft-ic a:focus-visible{color:var(--gold);transform:translateY(-1px);outline:none}
+.ft-risk{margin:4px auto 4px;max-width:480px;font-size:11px;line-height:1.85;color:var(--mu)}
+.ft-bot{margin:0;font-size:10.5px;opacity:.7;direction:ltr}

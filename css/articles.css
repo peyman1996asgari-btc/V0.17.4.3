@@ -1,0 +1,48 @@
+/* FOXPIPO v0.17.3.3 — articles on the home page + article reader (js/ui/articles.js). Colours only from css/theme.css */
+.art-home{margin:0 0 14px}
+.art-home:empty{display:none}
+.art-h{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:17px}
+.art-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+:root[dir=rtl] .art-h::after{background:linear-gradient(270deg,var(--line),transparent)}
+.art-feat{position:relative;overflow:hidden;transition:border-color .18s,box-shadow .18s;border:1px solid color-mix(in srgb,#fff 14%,var(--line));border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,#fff 8%,var(--card)),var(--card) 60%);box-shadow:0 10px 28px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);cursor:pointer}
+.art-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--in)}
+.art-body{padding:12px 14px 14px}
+.art-feat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--pri),var(--comp));z-index:1}
+@media(hover:hover){.art-feat:hover{border-color:color-mix(in srgb,var(--pri) 55%,var(--line));box-shadow:0 14px 34px -12px rgba(47,140,255,.4),0 0 0 1px rgba(255,90,110,.15)}}
+.art-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.art-new{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;padding:1px 6px;border-radius:999px;color:#fff;background:linear-gradient(90deg,var(--pri),var(--comp))}
+.art-title{margin:0 0 6px;font-size:18px;line-height:1.55}
+.art-sum{margin:0;color:var(--mu);font-size:13px;line-height:1.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.art-date{display:block;margin-top:8px;color:var(--mu);font-size:12px}
+.art-body .btn.hero-cta{margin-top:12px}
+.art-arch{margin-top:16px}
+/* archive: two small cards visible at a time, drifting left -> right (direction forced LTR on the strip so it is identical in every language / browser) */
+.art-marq{position:relative;overflow:hidden;container-type:inline-size;--g:10px;margin:0 -2px;padding:2px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.art-marq:not(.is-loop){overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.art-marq:not(.is-loop)::-webkit-scrollbar,.art-marq.man::-webkit-scrollbar{display:none}
+.art-track{display:flex;width:max-content}
+.is-loop .art-track{animation:artDrift var(--dur,30s) linear infinite;will-change:transform}
+@keyframes artDrift{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.art-marq.man{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.art-marq.man .art-track{animation:none;transform:none}
+@media(hover:hover){.art-marq:hover .art-track{animation-play-state:paused}}
+.art-marq:focus-within .art-track{animation-play-state:paused}
+.art-card{position:relative;flex:none;display:flex;flex-direction:column;width:calc(46vw - var(--g));width:calc((100cqw - var(--g))/2);margin:0 var(--g) 0 0;padding:0;overflow:hidden;text-align:start;border:1px solid var(--line);border-radius:13px;background:linear-gradient(170deg,color-mix(in srgb,#fff 6%,var(--card)),var(--card) 65%);color:var(--tx);font:inherit;cursor:pointer;box-shadow:0 6px 16px -10px rgba(0,0,0,.7);transition:border-color .18s,transform .18s,box-shadow .18s}
+.art-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--pri),var(--comp));opacity:.75;z-index:1}
+.art-card img,.art-noimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--in)}
+.art-ct{display:flex;flex-direction:column;gap:4px;padding:8px 10px 10px;min-width:0;direction:rtl;text-align:start}
+:root[dir=ltr] .art-ct{direction:ltr}
+.art-card b{font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art-card small{color:var(--mu);font-size:11.5px}
+@media(hover:hover){.art-card:hover{border-color:color-mix(in srgb,var(--pri) 60%,var(--line));transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(47,140,255,.35)}}
+.art-card:focus-visible,.art-feat:focus-visible,.art-body .btn:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.is-loop .art-track{animation:none}.art-marq.is-loop{overflow-x:auto;scrollbar-width:none}.is-loop .art-card[aria-hidden=true]{display:none}.art-card{transition:none}}
+.art-empty{margin:0;padding:10px 4px;color:var(--mu);font-size:13px}
+.art-read{margin:0 0 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.art-read .art-img{border-radius:0}
+.art-read .art-in{padding:14px 16px 8px}
+.art-read h1{margin:0 0 6px;font-size:21px;line-height:1.6}
+.art-read h3{margin:18px 0 6px;font-size:16px;color:var(--gold)}
+.art-read p{margin:0 0 10px;font-size:14.5px;line-height:2}
+.art-read ul{margin:0 0 12px;padding-inline-start:20px}
+.art-read li{margin:0 0 6px;font-size:14.5px;line-height:1.95}

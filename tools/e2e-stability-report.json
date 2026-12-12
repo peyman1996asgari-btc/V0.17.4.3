@@ -1,0 +1,607 @@
+[
+ {
+  "test": "prepare-www.js copies everything index.html uses (incl. session-clock) and verifies it",
+  "ok": true,
+  "info": "web files copied to /tmp/tmph6kv7rfu/www — 97 referenced files verified"
+ },
+ {
+  "test": "APK-style www build: no red missing-file banner, all session modules registered, no JS errors",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "test": "APK-style www build: Session Clock card works",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "ROOT CAUSE reproduced: a build without session-clock/ shows exactly the 4 files in the red message",
+  "ok": true,
+  "info": "Incomplete or missing files (re-upload them completely):\nsession-clock/src/session-defaults.js\nsession-clock/src/session-engine.js\nsession-c"
+ },
+ {
+  "test": "check.py (completeness of the 4 session files, packaging, duplicate globals, content)",
+  "ok": true,
+  "info": "OK: all files present, complete and valid (69 scripts, 22 css)"
+ },
+ {
+  "test": "lint-globals: no global name defined in two scripts",
+  "ok": true,
+  "info": "no duplicate global names"
+ },
+ {
+  "test": "session engine unit tests (27)",
+  "ok": true,
+  "info": "27 passed, 0 failed"
+ },
+ {
+  "test": "native splash.png: logo = ~33% of screen width on a 9:19.5 phone (= PWA splash proportion; was ~44%)",
+  "ok": true,
+  "info": "0.328"
+ },
+ {
+  "test": "splash picture fits inside the screen without crop/stretch at 360x640",
+  "ok": true,
+  "info": "{'l': 0, 't': 0, 'w': 360, 'h': 640, 'vw': 360, 'vh': 640, 'fit': 'contain'}"
+ },
+ {
+  "test": "splash picture fits inside the screen without crop/stretch at 390x844",
+  "ok": true,
+  "info": "{'l': 0, 't': 0, 'w': 390, 'h': 844, 'vw': 390, 'vh': 844, 'fit': 'contain'}"
+ },
+ {
+  "test": "splash picture fits inside the screen without crop/stretch at 1024x768",
+  "ok": true,
+  "info": "{'l': 0, 't': 0, 'w': 1024, 'h': 768, 'vw': 1024, 'vh': 768, 'fit': 'contain'}"
+ },
+ {
+  "test": "splash picture fits inside the screen without crop/stretch at 1280x800",
+  "ok": true,
+  "info": "{'l': 0, 't': 0, 'w': 1280, 'h': 800, 'vw': 1280, 'vh': 800, 'fit': 'contain'}"
+ },
+ {
+  "test": "header logo has the SAME final size in the browser/PWA and in the app (31.6 x 58)",
+  "ok": true,
+  "info": "[[31.6, 58], [31.6, 58]]"
+ },
+ {
+  "test": "no enlargement at first paint (logo <= final width x 1.3 even during the intro animation)",
+  "ok": true,
+  "info": "39.8"
+ },
+ {
+  "test": "New York opens 13:00 UTC in winter and 12:00 UTC in summer (DST follows the city)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "London opens 08:00 UTC in winter and 07:00 UTC in summer",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "New York closes at 22:00 UTC (winter)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "countdown to New York is 00:10:00 ten minutes before the open",
+  "ok": true,
+  "info": "00:10:00"
+ },
+ {
+  "test": "status indicators: New York chip lit, countdown switches to the close",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "weekend (Saturday noon UTC): no session is open and a countdown to Monday is shown",
+  "ok": true,
+  "info": "2ر 01:00:00"
+ },
+ {
+  "test": "Monday early (Sydney/Tokyo side) the week has started: some Asian session is open",
+  "ok": true,
+  "info": "{'sydney': True, 'tokyo': True, 'frankfurt': False, 'london': False, 'newyork': False}"
+ },
+ {
+  "test": "time zone: the card clock follows the chosen zone (NY 07:00 vs Tehran 15:30 at 12:00 UTC)",
+  "ok": true,
+  "info": "['07:00:00', '15:30:00']"
+ },
+ {
+  "test": "Settings page time-zone selector drives the clock/card (one global setting)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "Sessions page follows the app language: fa / en / ar tab labels",
+  "ok": true,
+  "info": "['ساعت|خط زمانی', 'Clock|Timeline', 'الساعة|الجدول الزمني']"
+ },
+ {
+  "test": "English layout shows NEW YORK (single N: no duplicated letter badge)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "no Persian text left on the Sessions page in English",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "test": "Arabic layout is RTL and shows Arabic session names",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "Gregorian date in the clock centre follows the time zone (Tehran 8 Dec, New York 7 Dec) and the language",
+  "ok": true,
+  "info": "['Tue, 8 Dec 2026', 'Mon, 7 Dec 2026']"
+ },
+ {
+  "test": "the date changes when the day changes and shows Gregorian (not Persian calendar) in Persian UI",
+  "ok": true,
+  "info": "['Tue, 8 Dec 2026', 'سه\\u200cشنبه 8 دسامبر 2026']"
+ },
+ {
+  "test": "no yellow around the centre circle (overlap ring removed, neutral hub stroke)",
+  "ok": true,
+  "info": "{'hub': 'color(srgb 0.12549 0.788235 0.592157 / 0.65)', 'ov': 'none'}"
+ },
+ {
+  "test": "economic calendar: infrastructure present but OFF, no markers and no sample news by default",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "calendar ON with test events: invalid dropped, 2 markers on the outer ring, colours by importance",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "test": "tapping a marker shows title, time, currency and importance",
+  "ok": true,
+  "info": "TEST CPI13:30 · USDاهمیت: بسیار مهم (قرمز)"
+ },
+ {
+  "test": "each importance level can be switched off by the user (saved)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "calendar OFF again: markers disappear",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "education cards on the Sessions page with today's London-New York overlap hours",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "estimates are labelled as estimates + disclaimer shown",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "strip mode 1 ALERTS: New York opens soon + the volume warning, shown in red",
+  "ok": true,
+  "info": "هشدارهشدار: بازار نیویورک نزدیک باز شدن است؛ حجم معاملات و نوسان معمولاً بالا می‌رود. حجم "
+ },
+ {
+  "test": "strip mode 3 TIPS: no alert -> educational sentence scrolling",
+  "ok": true,
+  "info": "نکتهنیویورک دومین مرکز بزرگ است و حدود ۱۷ تا ۱۹ درصد از حجم "
+ },
+ {
+  "test": "strip mode 2 NEWS: a real (test) calendar event within the hour is shown, high impact in red",
+  "ok": true,
+  "info": "{'m': 'news', 'red': 1, 't': 'خبرTEST NFP (USD) — 40:00 دیگر'}"
+ },
+ {
+  "test": "no flicker/restart: the line is not re-rendered every second (live countdown updates in place)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "no JS errors in the session flows",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "test": "every page has exactly ONE \"back to home\" button",
+  "ok": true,
+  "info": "{'lab': 1, 'journal': 1, 'settings': 1, 'broker': 1, 'about': 1, 'edu': 1, 'lchart': 1, 'sess': 1, 'collab': 1, 'strat': 1}"
+ },
+ {
+  "test": "the text is \"بازگشت به صفحهٔ اصلی\" everywhere (cube pages no longer say calculator)",
+  "ok": true,
+  "info": "{'بازگشت به صفحهٔ اصلی'}"
+ },
+ {
+  "test": "the back button sits at the end of every page (same place)",
+  "ok": true,
+  "info": "[0, 0, 0, 0, 0, 26, 26, 0, 26, 26]"
+ },
+ {
+  "test": "browser Back / Android hardware Back walk back through the pages (journal -> lab -> home)",
+  "ok": true,
+  "info": "[True, True]"
+ },
+ {
+  "test": "Forward works too",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "Back closes the open menu first and stays on the page",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "the back-to-home button always goes to the home page",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "page switching does not break history (no JS errors)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "footer: compact (<200px), no card/frame/background, no logo, no tagline, risk notice kept",
+  "ok": true,
+  "info": "{'h': 156, 'bg': 'rgba(0, 0, 0, 0)', 'sh': 'none', 'bd': '0px', 'logo': False, 'tag': False, 'risk': 232, 'q': ['منوی چرخان', 'درباره ما']}"
+ },
+ {
+  "test": "footer quick access: rotating menu + about us",
+  "ok": true,
+  "info": "['منوی چرخان', 'درباره ما']"
+ },
+ {
+  "test": "footer \"rotating menu\": smooth scroll up to the cube menu",
+  "ok": true,
+  "info": "{'top': 358.765625, 'bot': 485.140625, 'vh': 844, 'y': 391}"
+ },
+ {
+  "test": "...and the menu starts spinning by itself (fox clip or turbo spin)",
+  "ok": true,
+  "info": "['matrix(1, 0, 0, 1, -571.029, 0', 'matrix(1, 0, 0, 1, -512.919, 0']"
+ },
+ {
+  "test": "footer \"about us\" opens the About page",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "social links: managed list shown, unsafe address dropped, new tab + noopener, no fake/empty icons",
+  "ok": true,
+  "info": "[['telegram', 'https://t.me/x', '_blank', 'noopener noreferrer'], ['website', 'https://example.com', '_blank', 'noopener noreferrer']]"
+ },
+ {
+  "test": "no links configured -> no icons at all (nothing fake)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "ONE live-price system: the price bar, the board and the Lab card share one download (<=2 XAU and <=2 BTC requests in 13 s)",
+  "ok": true,
+  "info": "{'x': 1, 'c': 1}"
+ },
+ {
+  "test": "price board sits directly UNDER the rotating menu, above the articles, no overflow",
+  "ok": true,
+  "info": "{'below': 14, 'aboveArt': 14, 'n': 2, 'w': True}"
+ },
+ {
+  "test": "board shows real (mocked-source) prices, live, with time of last update",
+  "ok": true,
+  "info": "['XAUUSD:2,650.55:pb-c live ', 'BTCUSD:97,123.45:pb-c live ']"
+ },
+ {
+  "test": "a symbol registered later in the price system appears in the board picker automatically (list is not hard-coded)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "enabled symbol is fetched through the hub and shown",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "order can be changed (up/down) and is saved",
+  "ok": true,
+  "info": "['TESTX', 'XAUUSD', 'BTCUSD']"
+ },
+ {
+  "test": "a symbol can be switched off",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "the selection survives a reload",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "change and % are real: 100 -> 101 = +1.00 (+1.00%)",
+  "ok": true,
+  "info": "+1.00  (+1.00%)"
+ },
+ {
+  "test": "an OLD price is shown as stale (with its real time), never as live",
+  "ok": true,
+  "info": "{'c': 'pb-c stale up', 's': 'قدیمی'}"
+ },
+ {
+  "test": "no connection: no price is invented, state shows \"no data\", dots are not green",
+  "ok": true,
+  "info": "['pb-c err |—|عدم دریافت', 'pb-c err |—|عدم دریافت']"
+ },
+ {
+  "test": "picture upload: PNG accepted, shrunk, stored",
+  "ok": true,
+  "info": "{'id': 'imgmxjjiuk3fvnz', 'size': 608}"
+ },
+ {
+  "test": "picture validation: corrupt file, SVG and >6 MB are refused with a clear message",
+  "ok": true,
+  "info": "['فایل تصویر خراب است یا قابل نمایش نیست.', 'فرمت تصویر باید JPG، PNG یا WebP باشد.', 'حجم تصویر زیاد است (حداکثر ۶ مگابایت؛ پس از فشرده\\u200cسازی حداکثر ۴۲۰ کیلوبایت).']"
+ },
+ {
+  "test": "every new record gets a UNIQUE, increasing ID (file max is 1 -> 2, 3)",
+  "ok": true,
+  "info": "[{'n': 2, 'id': 'article-2'}, {'n': 3, 'id': 'article-3'}]"
+ },
+ {
+  "test": "a duplicate ID is refused (no second record with number 2)",
+  "ok": true,
+  "info": "{'ok': False, 'errors': ['این شماره/متن قبلاً ثبت شده است.']}"
+ },
+ {
+  "test": "editing updates the SAME record (same ID, same creation time, no new record)",
+  "ok": true,
+  "info": "{'ok': True, 'same': True, 'count': 0, 'created': True}"
+ },
+ {
+  "test": "editing a file-based article overrides it by number: one article #1 with the new title (no duplicate)",
+  "ok": true,
+  "info": "{'ok': True, 'list': ['عنوان جدید مقالهٔ شمارهٔ ۱'], 'total': 3}"
+ },
+ {
+  "test": "validation before saving: empty title / short text / bad date / no picture / no summary are all refused, nothing is stored",
+  "ok": true,
+  "info": "{'ok': [False, False, False, False, False], 'errs': [3, 1, 1, 1, 1], 'same': True}"
+ },
+ {
+  "test": "double click on save: exactly ONE record is created",
+  "ok": true,
+  "info": "{'oks': [True, False], 'added': 1}"
+ },
+ {
+  "test": "storage failure: clear error message, nothing half-saved",
+  "ok": true,
+  "info": "{'ok': False, 'errs': ['ذخیره\\u200cسازی انجام نشد (حافظهٔ مرورگر پر است یا بسته شده). اطلاعات شما در فرم حفظ شد.'], 'same': True, 'stored': 0}"
+ },
+ {
+  "test": "a backup snapshot is taken before every change",
+  "ok": true,
+  "info": "{'n': 7, 'why': ['status article-1 published', 'save article new', 'save article new']}"
+ },
+ {
+  "test": "a backup can be restored (state returns to the snapshot)",
+  "ok": true,
+  "info": "{'before': 4, 'after': 4}"
+ },
+ {
+  "test": "publish / unpublish / delete (soft) / restore all work",
+  "ok": true,
+  "info": "{'pub': True, 'L1': [1, 2, 3, 4], 'd': 'deleted', 'restored': 'draft'}"
+ },
+ {
+  "test": "after a reload the published record, its ID (3 = featured) and the order are unchanged (draft #2 stays hidden, #1 in the archive)",
+  "ok": true,
+  "info": "['مقالهٔ آزمایشی دو', 'مقالهٔ آزمایشی دو', ['1']]"
+ },
+ {
+  "test": "admin entry appears in the menu only after ?admin",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "admin PIN: too short refused, a PIN is created, panel opens",
+  "ok": true,
+  "info": "رمز باید حداقل ۴ نویسه باشد"
+ },
+ {
+  "test": "wrong PIN refused, right PIN unlocks again",
+  "ok": true,
+  "info": "رمز اشتباه است"
+ },
+ {
+  "test": "saving without a picture is refused with a clear error and the typed text stays",
+  "ok": true,
+  "info": "خطاها: تصویر انتخاب نشده است."
+ },
+ {
+  "test": "picture upload shows a preview",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "publish from the panel (clicked twice quickly): ONE record, success message",
+  "ok": true,
+  "info": "[1, 'منتشر شد.']"
+ },
+ {
+  "test": "the new article is the featured card on the home page",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "leaving the editor with unsaved text asks first; \"stay\" keeps the page and the text",
+  "ok": true,
+  "info": "['تغییرات ذخیره\\u200cنشده دارید. خروج؟']"
+ },
+ {
+  "test": "export package is a valid ZIP with content/articles/NN.txt + picture for the published items",
+  "ok": true,
+  "info": "['content/articles/02.txt', 'content/articles/02.webp', 'README-upload.txt']"
+ },
+ {
+  "test": "banner management (same store): create + publish adds a slide with the feature's default button; unpublish removes it",
+  "ok": true,
+  "info": "{'n0': 3, 'n1': 4, 'n2': 3, 'last': 'ورود به سشن', 'id': 4}"
+ },
+ {
+  "test": "20 articles: featured = highest ID (20); archive = EXACTLY 12: newest six by ID (19..14) then the six most liked (3,7,5,1,9,10)",
+  "ok": true,
+  "info": "['20', [19, 18, 17, 16, 15, 14, 3, 7, 5, 1, 9, 10]]"
+ },
+ {
+  "test": "no repeats between the two groups and the featured article is not in the archive",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "like: one per article per device (count 0 -> 1 -> back to 0 when removed), saved",
+  "ok": true,
+  "info": "[['1', 1], '0']"
+ },
+ {
+  "test": "a like changes the \"most liked\" group (article 8 had 0 likes: now ties with 4 and 2 only by ID, 3 stays first)",
+  "ok": true,
+  "info": "[19, 18, 17, 16, 15, 14, 3, 7, 5, 1, 9, 10]"
+ },
+ {
+  "test": "8 articles: featured 8, archive has just 7 cards (no placeholders, no fake content)",
+  "ok": true,
+  "info": "[7, 6, 5, 4, 3, 2, 1]"
+ },
+ {
+  "test": "a polite comment is published at once",
+  "ok": true,
+  "info": "دیدگاه ثبت شد."
+ },
+ {
+  "test": "an insulting comment is NOT published: held for admin approval, the user is told",
+  "ok": true,
+  "info": "دیدگاه شما برای بررسی مدیر نگه داشته شد و پس از تأیید نمایش داده می‌شود."
+ },
+ {
+  "test": "hidden spam field (bot) -> rejected silently",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "too fast (cooldown 15 s) -> refused with a message",
+  "ok": true,
+  "info": "کمی صبر کنید و دوباره تلاش کنید."
+ },
+ {
+  "test": "exact duplicate comment refused",
+  "ok": true,
+  "info": "این دیدگاه قبلاً ثبت شده است."
+ },
+ {
+  "test": "XSS: HTML in a comment is shown as plain text, never executed",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "length limits enforced (too short refused)",
+  "ok": true,
+  "info": "طول دیدگاه باید بین 2 و 500 حرف باشد."
+ },
+ {
+  "test": "moderation queue contains the held comment",
+  "ok": true,
+  "info": "['pending']"
+ },
+ {
+  "test": "admin approval publishes the held comment",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "a comment reported twice goes back to the moderation queue",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "word filter: variants/spacing/symbols/repeated letters are caught; normal and polite sentences are NOT blocked",
+  "ok": true,
+  "info": "[False, False, False, False, False, False, False, False, True, True, True, True]"
+ },
+ {
+  "test": "the banned-word list can be extended by the admin and the new word is enforced",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "...and shortened again",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "build: two files with the same number are detected as a DUPLICATE ID error (nothing is silently overwritten)",
+  "ok": true,
+  "info": "xt) - a number may be used only once; this item was skipped\ncontent has ERRORS (duplicate IDs / invalid items)"
+ },
+ {
+  "test": "build: an incomplete article (short text) is refused, not published",
+  "ok": true,
+  "info": "D, not published - missing/invalid: body (>= 50 characters)\ncontent has ERRORS (duplicate IDs / invalid items)"
+ },
+ {
+  "test": "build: the previous content.js is backed up before it is replaced",
+  "ok": true,
+  "info": "['content.20261211-221209.js']"
+ },
+ {
+  "test": "a picture that cannot be displayed makes its item invalid: it is not shown and appears in the diagnostics list",
+  "ok": true,
+  "info": "[{'kind': 'banner', 'n': 2, 'errors': ['image']}]"
+ },
+ {
+  "test": "12 language changes + 36 page switches + return home: NO new timer and NO new document/window listener",
+  "ok": true,
+  "info": "{'iv': [4, 4], 'grow': {}}"
+ },
+ {
+  "test": "...and no JS errors",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "test": "a failing module (price bar + session card broken on purpose) is logged and does NOT stop the rest",
+  "ok": true,
+  "info": "['ticker', 'sessionBox']"
+ },
+ {
+  "test": "...and navigating to the page of the broken module does not crash the app",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "test": "existing user data (journal, settings) is untouched by the new code",
+  "ok": true,
+  "info": "['[{\"id\":\"j1\",\"date\":\"2026-12-01\",\"note\":\"keep me\",\"pnl\":12.5}', ['risk', 'lang', 'acc']]"
+ },
+ {
+  "test": "PWA: service worker registered, cache foxpipo-v0.17.4.3 present, manifest valid",
+  "ok": true,
+  "info": "{'reg': True, 'caches': ['foxpipo-v0.17.4.3'], 'name': 'FOXPIPO', 'icons': 3, 'bg': '#0A0E1A'}"
+ },
+ {
+  "test": "desktop 1280x800: home loads without errors or sideways scroll",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "test": "desktop: every page opens without console/runtime errors",
+  "ok": true,
+  "info": "[]"
+ }
+]

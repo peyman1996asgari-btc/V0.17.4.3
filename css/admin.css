@@ -1,0 +1,29 @@
+/* FOXPIPO v0.17.4.3 — admin panel + comments (js/ui/admin.js, js/ui/articles.js). Colours only from css/theme.css */
+.adm{max-width:640px;margin:0 auto}
+.adm-top{display:flex;align-items:center;justify-content:space-between}.adm-top h2{margin:0}
+.adm-lockb,.adm-tabs button,.adm-ac button,.adm-gi button{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-size:12.5px}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.adm-tabs button.on{border-color:var(--gold);color:var(--gold)}
+.adm-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.adm-list{display:grid;gap:8px}.adm-it{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px}
+.adm-it small{color:var(--mu)}.adm-ac{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;justify-content:flex-end}
+.adm-l{display:block;margin:8px 0}.adm-l span{display:block;margin-bottom:3px;font-size:12px;color:var(--mu)}
+.adm input[type=text],.adm input[type=url],.adm input[type=date],.adm input[type=number],.adm input[type=password],.adm textarea,.adm select{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit}
+.adm textarea{resize:vertical;line-height:1.8}
+.adm-ls details{margin:6px 0;border:1px solid var(--line);border-radius:12px;padding:6px 10px}.adm-ls summary{cursor:pointer;font-weight:700}
+.adm-pv{display:block;max-width:100%;max-height:200px;margin:8px 0;border-radius:10px}
+.adm-gal{margin:10px 0}.adm-gi{display:flex;align-items:center;gap:6px;margin:6px 0}.adm-gi img{width:56px;height:36px;object-fit:cover;border-radius:6px}.adm-gi button:disabled{opacity:.3}
+.adm-msg{min-height:20px;margin:6px 0;font-size:13px}.adm-msg.ok{color:var(--ok)}.adm-msg.bad{color:var(--bad)}
+.adm-empty{color:var(--mu);font-size:13px}.adm-lock{max-width:320px;margin:30px auto;text-align:center}.adm-lock input{margin:10px 0}
+.adm-fr{display:flex;gap:6px;margin:6px 0}.adm-fr select{flex:0 0 120px}.adm-fr button{flex:none;width:36px}
+.adm-words{display:flex;flex-wrap:wrap;gap:6px}.adm-words span{padding:3px 8px;border:1px solid var(--line);border-radius:20px;font-size:12px}.adm-words button{background:none;border:0;color:var(--bad);cursor:pointer}
+.adm-pvbox{margin:10px 0}
+/* comments + likes under an article */
+.art-soc{margin:14px 0 4px;padding:10px 14px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.art-like{padding:7px 16px;border-radius:22px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
+.art-like.on{border-color:var(--bad);color:var(--bad)}
+.art-soc h3{margin:14px 0 6px;font-size:15px}
+.art-cm{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.art-cm p{margin:4px 0;font-size:13.5px;line-height:1.9}.art-cm em{font-size:11px;color:var(--warn);margin-inline-start:6px;font-style:normal}.art-cm.pend{opacity:.7}
+.art-cm small{color:var(--mu)}.art-ca button{background:none;border:0;color:var(--mu);font-size:11.5px;cursor:pointer;padding:2px 6px}
+.art-cf{position:relative;display:grid;gap:8px;margin-top:10px}.art-cf input,.art-cf textarea{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit}
+.art-cmsg{min-height:18px;margin:0;font-size:12.5px}.art-cmsg.ok{color:var(--ok)}.art-cmsg.bad{color:var(--bad)}.art-note{color:var(--mu);font-size:11px}
+.art-fig{margin:12px 0}.art-fig img{display:block;max-width:100%;border-radius:12px}

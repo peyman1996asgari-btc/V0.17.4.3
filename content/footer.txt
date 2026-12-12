@@ -1,0 +1,13 @@
+# FOXPIPO — footer social links  (v0.17.3.3)
+# One line per link:   name = address
+#   * add a line  -> the link appears in the footer (order = order in this file)
+#   * delete the line, or leave the address empty  -> the link disappears
+#   * names with their own icon: telegram, instagram, x, discord, youtube, tiktok, whatsapp, github, linkedin, email, website
+#     (any other name also works and gets a generic link icon)
+#   * only https:// http:// mailto: addresses are accepted
+# Replace the empty addresses below with your real ones, save, upload the file: done (no build, no code).
+
+telegram =
+instagram =
+x =
+discord =
